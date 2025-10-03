@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王者荣耀单挑社区规则</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M20,20 L80,20 L80,80 L20,80 Z" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(10, 15, 35, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        header {
+            background: linear-gradient(to right, #8a2387, #e94057, #f27121);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 3px solid #fff;
+        }
+        
+        .logo i {
+            font-size: 40px;
+            color: #8a2387;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .rules-container {
+            padding: 30px;
+        }
+        
+        .section {
+            background: rgba(30, 35, 65, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #e94057;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #f27121;
+            font-size: 1.8rem;
+        }
+        
+        .section-title i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            background: rgba(242, 113, 33, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .rule-list {
+            list-style-type: none;
+        }
+        
+        .rule-item {
+            padding: 15px;
+            background: rgba(40, 45, 75, 0.5);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .rule-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .rule-icon {
+            min-width: 30px;
+            height: 30px;
+            background: rgba(138, 35, 135, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        
+        .rule-content {
+            flex: 1;
+        }
+        
+        .rule-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #fad0c4;
+        }
+        
+        .rule-desc {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            color: #ff9a9e;
+            font-weight: bold;
+        }
+        
+        .note {
+            background: rgba(233, 64, 87, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 3px solid #e94057;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(10, 15, 35, 0.9);
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #8a2387, #e94057);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .rules-container {
+                padding: 20px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h1>王者荣耀单挑社区规则</h1>
+            <p class="subtitle">发育全局型 v2.0 - 公平竞技，纯粹对决</p>
+        </header>
+        
+        <div class="rules-container">
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-trophy"></i> 核心目标
+                </h2>
+                <p class="rule-desc">在允许全图发育的前提下，通过<span class="highlight">禁止前期反野</span>和<span class="highlight">全局禁拆塔</span>两大核心规则，确保双方能平稳发育到拥有一定装备的"中期"，最终通过纯粹的正面对决（团战）决定胜负。</p>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-flag-checkered"></i> 胜利条件
+                </h2>
+                <ul class="rule-list">
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">唯一胜利条件</h3>
+                            <p class="rule-desc">摧毁敌方水晶。这是最标准、最无争议的胜利方式，要求玩家不仅要有对线能力，还要有终结比赛的能力。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-book"></i> 详细规则
+                </h2>
+                <ul class="rule-list">
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">清线与发育规则</h3>
+                            <p class="rule-desc">活动范围：<span class="highlight">允许在全地图所有分路清线、野区发育</span>。玩家可以自由选择吃中路、边路兵线来最大化自己的经济。</p>
+                            <p class="rule-desc">补刀：对补刀无额外鼓励或限制，按正常游戏习惯即可。</p>
+                        </div>
+                    </li>
+                    
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">反野规则</h3>
+                            <p class="rule-desc"><span class="highlight">时间限制：游戏时间进行到【4分钟】之前，禁止任何形式的反野。</span></p>
+                            <p class="rule-desc">定义："反野"指进入<span class="highlight">敌方半区</span>的野区攻击任何野怪（包括BUFF怪和小野怪）。</p>
+                            <p class="rule-desc">4分钟后：游戏时间达到4分钟，反野限制解除，双方可以自由入侵对方野区争夺资源。</p>
+                            <div class="note">
+                                <p>理由：4分钟通常是第一波大招和关键小件装备成型的时间点，游戏进入中期节奏。</p>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-fort-awesome"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">拆塔规则</h3>
+                            <p class="rule-desc"><span class="highlight">全局禁止：游戏全程，禁止以任何形式主动攻击/被动攻击敌方防御塔。</span></p>
+                            <p class="rule-desc">"主动攻击"包括：</p>
+                            <ul style="padding-left: 20px; margin-top: 10px;">
+                                <li>英雄普通攻击点塔</li>
+                                <li>使用技能瞄准防御塔（如刘禅的技能、李元芳的一技能）</li>
+                                <li>使用米莱狄的机器人、阿古朵的宠物等生物主动攻击防御塔</li>
+                            </ul>
+                            <div class="note">
+                                <p>特殊情况处理：</p>
+                                <p>小兵自然进塔后对防御塔造成的伤害是允许的，这是游戏机制的一部分。但英雄本人必须远离防御塔攻击范围，<span class="highlight">不得进入协助小兵推塔</span>。</p>
+                                <p>如果技能是用于清兵（如蒙娅一技能）或攻击英雄，但<span class="highlight">不慎溅射</span>到防御塔，造成的微量伤害通常可被谅解。但明显是借口清兵实则拆塔的行为将被判违规。</p>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">召唤师技能规则</h3>
+                            <p class="rule-desc"><span class="highlight">禁用技能：干扰、治疗术、疾跑、传送。</span></p>
+                            <ul style="padding-left: 20px; margin-top: 10px;">
+                                <li>禁用干扰/治疗术：直接关联守塔/续航，与"禁止拆塔"和鼓励正面交锋的规则冲突</li>
+                                <li>禁用疾跑：主要为了防止其用于纯粹逃跑，拖延比赛</li>
+                                <li>禁用传送：防止快速回线或支援兵线，简化对局变量</li>
+                            </ul>
+                            <p class="rule-desc"><span class="highlight">允许技能：惩戒、闪现、终结、狂暴、眩晕、弱化、净化。</span></p>
+                            <div class="note">
+                                <p>特别允许惩戒：因为允许清野，惩戒是打野位和部分英雄的合理选择，4分钟后也可用于争夺野区资源。</p>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">回城与补给</h3>
+                            <p class="rule-desc"><span class="highlight">允许回城：</span>选手可以随时回城购买装备、恢复状态。这使得对线期的血量蓝量消耗不再是压倒性的，更考验整体的发育和资源规划能力。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-exclamation-circle"></i> 重要注意事项
+                </h2>
+                <ul class="rule-list">
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">赛前约定</h3>
+                            <p class="rule-desc">开局前必须在确认规则。例如：<span class="highlight">"全局禁拆塔，4分钟前禁反野，允许回城，禁干扰治疗疾跑传送，胜负拆水晶。"</span></p>
+                        </div>
+                    </li>
+                    
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-tower"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">明确"偷塔"与"自然掉塔"</h3>
+                            <p class="rule-desc">裁判需要能分辨"自然掉塔"和"恶意偷塔"。如果一方刻意将大量兵线带入塔下，虽然本人不点塔，但明显是利用规则漏洞加速推塔，这种情况社区可自行商议是否判罚。</p>
+                            <div class="note">
+                                <p>明确：<span class="highlight">英雄不得在敌方防御塔攻击范围内停留超过3秒</span>（进入塔下攻击英雄除外）。</p>
+                            </div>
+                        </div>
+                    </li>
+                    
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">录像存证</h3>
+                            <p class="rule-desc">规则越自由，争议可能越多。<span class="highlight">必须保留对局录像</span>，这是判断是否违规（尤其是提前反野和偷塔）的唯一标准。</p>
+                        </div>
+                    </li>
+                    
+                    <li class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 class="rule-title">英雄选择建议</h3>
+                            <p class="rule-desc">此规则下，后期英雄、带线英雄和打野英雄的强度会上升。社区可以继续沿用<span class="highlight">镜像对决</span>以确保绝对公平。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p class="rule-desc">这套规则给了玩家更大的自由度，考验的是全局发育速度、资源掌控（4分钟后的野区争夺）和后期团战能力。它减少了前期的对线压制力，使游戏更容易过渡到精彩的中后期对决。</p>
+            <p class="copyright">© 2023 王者荣耀单挑社区 | 规则版本 v2.0</p>
+        </footer>
+    </div>
+</body>
+</html>
